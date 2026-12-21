@@ -20,4 +20,4 @@ exclude:
 title: Wasiur R. KhudaBukhsh
 description: Assistant Professor, School of Mathematical Sciences, University of Nottingham
 email: wasiur.khudabukhsh@nottingham.ac.uk
-url: "https://wasiur.github.io/" # the base hostname & protocol for your site
+url: "https://www.wasiur.xyz" # the base hostname & protocol for your site (must match CNAME)
