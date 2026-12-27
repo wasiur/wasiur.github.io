@@ -103,6 +103,20 @@
 \newcommand{\cvnitem}[2]{%
   \stepcounter{cvnum}%
   \cvitem{\makebox[1.6em][r]{\thecvnum.}\hspace{0.5em}#1}{#2}}
+% Automatic counts of numbered lists. Put \cvsavecount{name} after the last
+% \cvnitem of a list; \cvcount{name} then prints that list's length anywhere
+% in the document (correct from the second LaTeX run on; ?? before that).
+% Optional argument: the counter to save (default cvnum, i.e. \cvnitem lists).
+\newcommand{\cvsavecount}[2][cvnum]{%
+  \protected@write\@auxout{}{\string\cvcountdef{#2}{\csname the#1\endcsname}}}
+% Unnumbered entry that counts people (e.g. students): \cvsitem[n]{date}{text}
+% adds n (default 1) to the counter cvpeople; looks exactly like \cvitem.
+% Reset with \setcounter{cvpeople}{0}; save with \cvsavecount[cvpeople]{name}.
+\newcounter{cvpeople}
+\newcommand{\cvsitem}[3][1]{\addtocounter{cvpeople}{#1}\cvitem{#2}{#3}}
+\newcommand{\cvcountdef}[2]{\expandafter\gdef\csname cvcount@#1\endcsname{#2}}
+\newcommand{\cvcount}[1]{%
+  \ifcsname cvcount@#1\endcsname\csname cvcount@#1\endcsname\else??\fi}
 % Short note under a section heading.
 \newcommand{\cvnote}[1]{\par\noindent{\small\color{muted}#1}\par\vspace{6pt}}
 
